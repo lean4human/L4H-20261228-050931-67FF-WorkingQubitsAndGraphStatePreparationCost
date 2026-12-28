@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-050931-67FF-WorkingQubitsAndGraphStatePreparationCost",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "871cfba54e3500c26750a99bd250791839f7165fe5a8f63e5455e5efd4881059",
+      "source": {
+        "revision": "aeca2c45f641699577438751ddab072bb10ff362",
+        "path": "README.md",
+        "sha256": "9e09e6fdfb41b4d575af6c570d3668f2d0c72e74703712ab4ee055f7335f148f",
+        "authors": [
+          "Soh Kumabe",
+          "Ryuhei Mori",
+          "Yusei Yoshimura"
+        ],
+        "locator": "Section 9, page 22, working qubit question in the last paragraph before Acknowledgments",
+        "prior_credit": "Yoshimura introduced the cost and the optimization problem. Kumabe, Mori and Yoshimura gave the characterization by graph operations and posed this comparison. Mhalla and Perdrix studied ancillary resources with other cost criteria. Davies and Jena discuss the related distance and its possible overhead."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a finite simple graph $G$ on $n$ vertices, an integer $s>0$ and an integer $t\\ge 0$ such that its graph state can be prepared deterministically with at most $t$ controlled Z gates using $n+s$ initially zero qubits, but cannot be prepared within that budget using just $n$ initially zero qubits?",
+          "title": "Can working qubits reduce the gate count for preparing a graph state?",
+          "value": "This would decide whether spare qubits and measurements can save entangling gates even when any pair of output qubits can interact."
+        },
+        "zh": {
+          "statement": "是否存在一个有 $n$ 个顶点的有限简单图 $G$、整数 $s>0$ 和整数 $t\\ge 0$，使得从 $n+s$ 个初始为零态的量子比特出发，至多用 $t$ 个受控 Z 门就能确定性地制备其图态，而只用 $n$ 个初始为零态的量子比特时无法在该门数内制备同一图态？",
+          "title": "辅助量子比特能否减少制备图态所需的门数？",
+          "value": "这个问题可以判定，即使任意一对输出量子比特都能直接相互作用，额外的量子比特和测量能否仍然节省纠缠门。"
+        }
+      }
+    }
+  }
 }
