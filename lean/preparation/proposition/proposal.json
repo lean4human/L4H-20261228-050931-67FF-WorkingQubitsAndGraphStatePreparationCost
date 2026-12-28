@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "preparation algorithms",
+      "id": "preparation",
+      "lean_fragment": "Relation.ReflTransGen preparationMove (⊥, 0) (H, k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "allowing working qubits",
+      "id": "workspace",
+      "lean_fragment": "∃ (H : SimpleGraph (Fin n ⊕ Fin s)) (k : ℕ), k ≤ t ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of CZ operations",
+      "id": "cost",
+      "lean_fragment": "b.2 = a.2 + 1 ∧ elementaryEC a.1 b.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "working qubits",
+      "id": "discard",
+      "lean_fragment": "H.comap Sum.inl = G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "can reduce the number of CZ operations",
+      "id": "strict",
+      "lean_fragment": "0 < s ∧ withinCZBudget G s t ∧ ¬ withinCZBudget G 0 t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aeca2c45f641699577438751ddab072bb10ff362",
+  "reading": {
+    "en": {
+      "contribution": "The same finite move system is used at both widths. Keeping measured vertices until the final restriction makes the role of the extra qubits explicit.",
+      "credit": "Yoshimura proposed minimizing the two-qubit gate count. Kumabe, Mori and Yoshimura explicitly ask about the benefit of working qubits and give the graph rules used here.",
+      "motivation": "Can discarding qubits after measuring them make an otherwise unreachable entangling gate budget feasible?",
+      "statement": "Is there a finite simple graph $G$ on $n$ vertices, an integer $s>0$ and an integer $t\\ge 0$ such that its graph state can be prepared deterministically with at most $t$ controlled Z gates using $n+s$ initially zero qubits, but cannot be prepared within that budget using just $n$ initially zero qubits?",
+      "title": "Can working qubits reduce the gate count for preparing a graph state?"
+    },
+    "zh": {
+      "contribution": "两种宽度使用相同的有限图操作规则。将删点推迟到最后取诱导子图时，可以直接看出多出的量子比特起什么作用。",
+      "credit": "Yoshimura 提出了双量子比特门数最小化问题。Kumabe、Mori 和 Yoshimura 明确询问了辅助量子比特的作用，并给出了这里使用的图操作。",
+      "motivation": "如果可以测量并丢弃辅助量子比特，原本不够的纠缠门数能否变得足够？",
+      "statement": "是否存在一个有 $n$ 个顶点的有限简单图 $G$、整数 $s>0$ 和整数 $t\\ge 0$，使得从 $n+s$ 个初始为零态的量子比特出发，至多用 $t$ 个受控 Z 门就能确定性地制备其图态，而只用 $n$ 个初始为零态的量子比特时无法在该门数内制备同一图态？",
+      "title": "辅助量子比特能否减少制备图态所需的门数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-050931-67FF-WorkingQubitsAndGraphStatePreparationCost",
+  "review_scope": {
+    "boundary_cases": "At cost zero a sequence starting without edges cannot create one. An edgeless target already needs no gates on its own register. Distinctness prevents loops in each rule. The two controls in the last rule must be nonadjacent, and a pair of common neighbors is never toggled by that rule.",
+    "correspondence": {
+      "conclusion": "Theorem 27 gives all three paid moves for arbitrary intermediate stabilizer states. Each costs one controlled Z gate with free local operations. Definition 28 and Theorem 29 give the counter interpretation. The gates act on unrestricted pairs. With no spare wires, discarding a measured wire would leave too few outputs, so the same width-preserving moves apply without deletion.",
+      "correspondence": "Number the surviving qubits first and the discarded ones last. Postpone each deletion past later moves. Their controls are surviving vertices at that step. Adjacencies after restriction depend only on the pair being tested and its adjacencies to the controls. The nonedge condition is unchanged. Conversely the final induced graph is obtained by deleting all extra vertices. Thus the same budget is feasible in either description, separately at each width.",
+      "definitions": "A state in the graph description consists of a simple graph and a natural counter. For each distinct pair its adjacency flips exactly when the mask holds. A free move complements the neighborhood of one vertex. The paid masks toggle one edge, toggle the edges from one vertex to the neighbors of another, or toggle between neighborhoods of two nonadjacent vertices. Both endpoints in the common neighborhood are excluded in the last rule.",
+      "hypotheses": "Definitions 1 and 16 specify deterministic preparation of a graph state. Free local Clifford changes give graph representatives. By Lemma 55 wire swaps move to the identical inputs. Proposition 2 uses no new wires. By Lemma 21 Pauli outcomes admit local corrections. A successful branch gives the corresponding graph sequence, and the reverse construction implements each deletion deterministically with free corrections.",
+      "reviewer": "site-review-Sx5CTcOkbUrg-NOjMKRInk0aVKExeutWlWc80E3F_Hg",
+      "scope": "For each graph there is a finite preparation by adding edges individually. The two minimal costs exist. If the optimum improves, its cost supplies the separating budget. Conversely feasibility only at a larger width implies strict improvement. The question concerns total gate count without depth or architecture constraints.",
+      "source_statement": "The question asks whether some target has a strict saving. The source permits any number of working qubits. A witness uses a finite positive number of them and a budget infeasible at output width."
+    },
+    "dependencies": "Mathlib supplies simple graphs, pullback of adjacency and finite reachability. The circuit interpretation relies on the cited results of the source. No conclusion about the optimal budget or the usefulness of working qubits is assumed.",
+    "domains": "Both register sizes and the counter are natural numbers. Graphs are finite, simple and undirected. The sum type keeps the output labels distinct from the spare labels. The reflexive transitive closure permits every finite sequence including the empty one.",
+    "nonvacuity": "A single edge can be produced by one paid toggle on the two output vertices at either width. An unused working vertex may stay isolated. These examples ensure that the two budget tests describe actual preparations.",
+    "preparer": "site-publication-aeca2c45f641699577438751ddab072bb10ff362",
+    "reviewer": "site-review-Sx5CTcOkbUrg-NOjMKRInk0aVKExeutWlWc80E3F_Hg",
+    "source_sha256": "9e09e6fdfb41b4d575af6c570d3668f2d0c72e74703712ab4ee055f7335f148f",
+    "target_digest": "871cfba54e3500c26750a99bd250791839f7165fe5a8f63e5455e5efd4881059"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Soh Kumabe",
+      "Ryuhei Mori",
+      "Yusei Yoshimura"
+    ],
+    "locator": "Section 9, page 22, working qubit question in the last paragraph before Acknowledgments",
+    "path": "README.md",
+    "prior_credit": "Yoshimura introduced the cost and the optimization problem. Kumabe, Mori and Yoshimura gave the characterization by graph operations and posed this comparison. Mhalla and Perdrix studied ancillary resources with other cost criteria. Davies and Jena discuss the related distance and its possible overhead.",
+    "revision": "aeca2c45f641699577438751ddab072bb10ff362",
+    "sha256": "9e09e6fdfb41b4d575af6c570d3668f2d0c72e74703712ab4ee055f7335f148f"
+  },
+  "source_digest": "9e09e6fdfb41b4d575af6c570d3668f2d0c72e74703712ab4ee055f7335f148f",
+  "sources": {
+    "README.md": {
+      "sha256": "9e09e6fdfb41b4d575af6c570d3668f2d0c72e74703712ab4ee055f7335f148f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Maps\nimport Mathlib.Logic.Relation\n\ndef togglesOn {V : Type} (G H : SimpleGraph V) (mask : V → V → Prop) : Prop :=\n  ∀ x y, x ≠ y → (H.Adj x y ↔ (G.Adj x y ↔ ¬ mask x y))\n\ndef crossToggle {V : Type} (G : SimpleGraph V) (v w x y : V) : Prop :=\n  ((G.Adj v x ∧ G.Adj w y) ∨ (G.Adj v y ∧ G.Adj w x)) ∧\n  ¬ (G.Adj v x ∧ G.Adj w x ∧ G.Adj v y ∧ G.Adj w y)\n\ndef elementaryEC {V : Type} (G H : SimpleGraph V) : Prop :=\n  ∃ v w : V, v ≠ w ∧\n    (togglesOn G H (fun x y => (x = v ∧ y = w) ∨ (y = v ∧ x = w)) ∨\n     togglesOn G H (fun x y => (x = v ∧ G.Adj w y) ∨ (y = v ∧ G.Adj w x)) ∨\n     (¬ G.Adj v w ∧ togglesOn G H (crossToggle G v w)))\n\ndef preparationMove {V : Type} (a b : SimpleGraph V × ℕ) : Prop :=\n  (b.2 = a.2 ∧ ∃ v : V, togglesOn a.1 b.1 (fun x y => a.1.Adj v x ∧ a.1.Adj v y)) ∨\n  (b.2 = a.2 + 1 ∧ elementaryEC a.1 b.1)\n\ndef withinCZBudget {n : ℕ} (G : SimpleGraph (Fin n)) (s t : ℕ) : Prop :=\n  ∃ (H : SimpleGraph (Fin n ⊕ Fin s)) (k : ℕ), k ≤ t ∧\n    Relation.ReflTransGen preparationMove (⊥, 0) (H, k) ∧ H.comap Sum.inl = G\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (s t : ℕ),\n    0 < s ∧ withinCZBudget G s t ∧ ¬ withinCZBudget G 0 t\n",
+    "state": "preparing",
+    "target_digest": "871cfba54e3500c26750a99bd250791839f7165fe5a8f63e5455e5efd4881059"
+  },
+  "target_id": "proposition"
+}

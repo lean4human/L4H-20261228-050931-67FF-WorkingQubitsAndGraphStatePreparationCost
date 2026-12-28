@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single edge is obtained by one paid toggle from the empty two-vertex graph. A local complementation alone never creates an edge from an empty graph.",
+      "clause": "preparation",
+      "conclusion": "Local complementations and at most the given number of elementary edge operations characterize the chosen graph state transformation.",
+      "definitions": "The empty graph is the graph of the initial product state up to free local Hadamards. The two variants of edge complement and the single-edge toggle match Definition 24.",
+      "dependencies": "Theorem 3 and Definition 24 give the graphical operations, Definition 28 counts them, and Theorem 29 and Appendix B identify the source circuit cost.",
+      "hypotheses": "The distinct-endpoint guard prevents loops, and moves represented by an unordered edge can be encoded in either orientation.",
+      "nonvacuity": "Explicit single-edge toggles prepare every finite graph with finitely many paid moves. The comparison asks whether working vertices can strictly lower this minimum.",
+      "quantifiers": "A graph is existentially chosen, and the reachability condition applies to arbitrary finite directed paths of allowed costed moves.",
+      "scope_and_credit": "The fixed main source assigns the minimization proposal to Yoshimura in its contributions. Mhalla and Perdrix compare other resource orders. Davies and Jena bound a no-workspace distance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unused ancillary vertex can remain isolated until its final deletion. Thus merely allowing it cannot worsen the budget.",
+      "clause": "workspace",
+      "conclusion": "The same output graph is sought with a positive number of available ancillary vertices and with no ancillary vertices.",
+      "definitions": "The sum type partitions the labelled graph into output and ancillary vertices.",
+      "dependencies": "Theorem 3 and Definition 24 give the graphical operations, Definition 28 counts them, and Theorem 29 and Appendix B identify the source circuit cost.",
+      "hypotheses": "Auxiliary labels may appear in free or paid moves. Relabelling the original circuit matches the specified output subset.",
+      "nonvacuity": "Explicit single-edge toggles prepare every finite graph with finitely many paid moves. The comparison asks whether working vertices can strictly lower this minimum.",
+      "quantifiers": "The existential variable s is positive and the output subset retains exactly the n nonworking vertices.",
+      "scope_and_credit": "The fixed main source assigns the minimization proposal to Yoshimura in its contributions. Mhalla and Perdrix compare other resource orders. Davies and Jena bound a no-workspace distance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero budget only the empty graph can be obtained from an empty graph before or after deleting the ancillary vertices.",
+      "clause": "cost",
+      "conclusion": "Every encoded history has a charged count no greater than the bound. Theorem 29 translates this to controlled Z cost.",
+      "definitions": "The running counter stays fixed for a local complementation and increases by one for each elementary edge complement.",
+      "dependencies": "Theorem 3 and Definition 24 give the graphical operations, Definition 28 counts them, and Theorem 29 and Appendix B identify the source circuit cost.",
+      "hypotheses": "Arbitrary local complementation paths are allowed, and the relation is reflexive so zero moves are possible.",
+      "nonvacuity": "Explicit single-edge toggles prepare every finite graph with finitely many paid moves. The comparison asks whether working vertices can strictly lower this minimum.",
+      "quantifiers": "The same natural budget t bounds both reachability comparisons within the outer existential.",
+      "scope_and_credit": "The fixed main source assigns the minimization proposal to Yoshimura in its contributions. Mhalla and Perdrix compare other resource orders. Davies and Jena bound a no-workspace distance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero auxiliaries the embedding is a bijection onto all labels, so the operation preserves the whole final graph.",
+      "clause": "discard",
+      "conclusion": "Deleting all working labels at the end realizes the same induced graph as the source sequence. Conversely final deletion is allowed among source operations.",
+      "definitions": "Pulling back adjacency along the left embedding is simultaneous deletion of all working labels.",
+      "dependencies": "Theorem 3 and Definition 24 give the graphical operations, Definition 28 counts them, and Theorem 29 and Appendix B identify the source circuit cost.",
+      "hypotheses": "An earlier-deleted label can instead remain in the graph. All later operations restrict to the active labels because their pivot vertices are active and adjacency on those labels determines the local formulas.",
+      "nonvacuity": "Explicit single-edge toggles prepare every finite graph with finitely many paid moves. The comparison asks whether working vertices can strictly lower this minimum.",
+      "quantifiers": "There exists a final graph on output and working vertices, with its induced graph on all output vertices exactly prescribed.",
+      "scope_and_credit": "The fixed main source assigns the minimization proposal to Yoshimura in its contributions. Mhalla and Perdrix compare other resource orders. Davies and Jena bound a no-workspace distance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite search using the same graph operations found no advantage for one extra vertex for output orders one through four, so the target does not assume a small witness.",
+      "clause": "strict",
+      "conclusion": "The property states a strict decrease in minimum controlled Z count in the exact preparation model of the paper.",
+      "definitions": "Negation applies to the full reachability proposition, not simply to a particular no-workspace circuit.",
+      "dependencies": "Theorem 3 and Definition 24 give the graphical operations, Definition 28 counts them, and Theorem 29 and Appendix B identify the source circuit cost.",
+      "hypotheses": "Working qubits are measured and discarded, local Clifford operations are free, and terminal output size remains fixed.",
+      "nonvacuity": "Explicit single-edge toggles prepare every finite graph with finitely many paid moves. The comparison asks whether working vertices can strictly lower this minimum.",
+      "quantifiers": "There exist a graph and an integer budget attained with working vertices but unattained over all histories without them.",
+      "scope_and_credit": "The fixed main source assigns the minimization proposal to Yoshimura in its contributions. Mhalla and Perdrix compare other resource orders. Davies and Jena bound a no-workspace distance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2059a11c1bfc0b27c8d3d7b6fa738609b09cf7b180a2c2c6fb0b88bf3d276a7",
+  "repository": "lean4human/L4H-20261228-050931-67FF-WorkingQubitsAndGraphStatePreparationCost",
+  "reviewer_operation": "site-review-Sx5CTcOkbUrg-NOjMKRInk0aVKExeutWlWc80E3F_Hg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The named conjectural question is the possible separation between two optimized costs. Deferring deletions is valid: restriction to the active labels commutes with each remaining local complementation and each elementary operation whose chosen endpoints stay active. Even the last operation uses only adjacency among active labels for its toggle mask and nonadjacency test. The two available workspaces therefore reproduce the corresponding instances of the original theorem. The branch requirement is consistent with the deterministic source characterization and Pauli corrections. Strict Lean elaboration and independent checking passed. Exact zero-one breadth-first search on all labelled graphs of output orders one through four checked the one-auxiliary boundary.",
+  "source_digest": "9e09e6fdfb41b4d575af6c570d3668f2d0c72e74703712ab4ee055f7335f148f",
+  "target_id": "proposition"
+}

@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "871cfba54e3500c26750a99bd250791839f7165fe5a8f63e5455e5efd4881059",
-      "source": {
-        "revision": "aeca2c45f641699577438751ddab072bb10ff362",
-        "path": "README.md",
-        "sha256": "9e09e6fdfb41b4d575af6c570d3668f2d0c72e74703712ab4ee055f7335f148f",
-        "authors": [
-          "Soh Kumabe",
-          "Ryuhei Mori",
-          "Yusei Yoshimura"
-        ],
-        "locator": "Section 9, page 22, working qubit question in the last paragraph before Acknowledgments",
-        "prior_credit": "Yoshimura introduced the cost and the optimization problem. Kumabe, Mori and Yoshimura gave the characterization by graph operations and posed this comparison. Mhalla and Perdrix studied ancillary resources with other cost criteria. Davies and Jena discuss the related distance and its possible overhead."
-      },
       "reading": {
         "en": {
           "statement": "Is there a finite simple graph $G$ on $n$ vertices, an integer $s>0$ and an integer $t\\ge 0$ such that its graph state can be prepared deterministically with at most $t$ controlled Z gates using $n+s$ initially zero qubits, but cannot be prepared within that budget using just $n$ initially zero qubits?",
@@ -37,7 +23,45 @@
           "title": "辅助量子比特能否减少制备图态所需的门数？",
           "value": "这个问题可以判定，即使任意一对输出量子比特都能直接相互作用，额外的量子比特和测量能否仍然节省纠缠门。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At cost zero a sequence starting without edges cannot create one. An edgeless target already needs no gates on its own register. Distinctness prevents loops in each rule. The two controls in the last rule must be nonadjacent, and a pair of common neighbors is never toggled by that rule.",
+        "correspondence": {
+          "conclusion": "Theorem 27 gives all three paid moves for arbitrary intermediate stabilizer states. Each costs one controlled Z gate with free local operations. Definition 28 and Theorem 29 give the counter interpretation. The gates act on unrestricted pairs. With no spare wires, discarding a measured wire would leave too few outputs, so the same width-preserving moves apply without deletion.",
+          "correspondence": "Number the surviving qubits first and the discarded ones last. Postpone each deletion past later moves. Their controls are surviving vertices at that step. Adjacencies after restriction depend only on the pair being tested and its adjacencies to the controls. The nonedge condition is unchanged. Conversely the final induced graph is obtained by deleting all extra vertices. Thus the same budget is feasible in either description, separately at each width.",
+          "definitions": "A state in the graph description consists of a simple graph and a natural counter. For each distinct pair its adjacency flips exactly when the mask holds. A free move complements the neighborhood of one vertex. The paid masks toggle one edge, toggle the edges from one vertex to the neighbors of another, or toggle between neighborhoods of two nonadjacent vertices. Both endpoints in the common neighborhood are excluded in the last rule.",
+          "hypotheses": "Definitions 1 and 16 specify deterministic preparation of a graph state. Free local Clifford changes give graph representatives. By Lemma 55 wire swaps move to the identical inputs. Proposition 2 uses no new wires. By Lemma 21 Pauli outcomes admit local corrections. A successful branch gives the corresponding graph sequence, and the reverse construction implements each deletion deterministically with free corrections.",
+          "reviewer": "site-review-Sx5CTcOkbUrg-NOjMKRInk0aVKExeutWlWc80E3F_Hg",
+          "scope": "For each graph there is a finite preparation by adding edges individually. The two minimal costs exist. If the optimum improves, its cost supplies the separating budget. Conversely feasibility only at a larger width implies strict improvement. The question concerns total gate count without depth or architecture constraints.",
+          "source_statement": "The question asks whether some target has a strict saving. The source permits any number of working qubits. A witness uses a finite positive number of them and a budget infeasible at output width."
+        },
+        "dependencies": "Mathlib supplies simple graphs, pullback of adjacency and finite reachability. The circuit interpretation relies on the cited results of the source. No conclusion about the optimal budget or the usefulness of working qubits is assumed.",
+        "domains": "Both register sizes and the counter are natural numbers. Graphs are finite, simple and undirected. The sum type keeps the output labels distinct from the spare labels. The reflexive transitive closure permits every finite sequence including the empty one.",
+        "evidence": {
+          "audit_sha256": "a8d2ce0398e9f635cf18ba9bc8455c3619191b5ce5fb1777384d81128908f36f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2059a11c1bfc0b27c8d3d7b6fa738609b09cf7b180a2c2c6fb0b88bf3d276a7"
+        },
+        "nonvacuity": "A single edge can be produced by one paid toggle on the two output vertices at either width. An unused working vertex may stay isolated. These examples ensure that the two budget tests describe actual preparations.",
+        "preparer": "site-publication-aeca2c45f641699577438751ddab072bb10ff362",
+        "reviewer": "site-review-Sx5CTcOkbUrg-NOjMKRInk0aVKExeutWlWc80E3F_Hg",
+        "source_sha256": "9e09e6fdfb41b4d575af6c570d3668f2d0c72e74703712ab4ee055f7335f148f",
+        "target_digest": "871cfba54e3500c26750a99bd250791839f7165fe5a8f63e5455e5efd4881059"
+      },
+      "source": {
+        "authors": [
+          "Soh Kumabe",
+          "Ryuhei Mori",
+          "Yusei Yoshimura"
+        ],
+        "locator": "Section 9, page 22, working qubit question in the last paragraph before Acknowledgments",
+        "path": "README.md",
+        "prior_credit": "Yoshimura introduced the cost and the optimization problem. Kumabe, Mori and Yoshimura gave the characterization by graph operations and posed this comparison. Mhalla and Perdrix studied ancillary resources with other cost criteria. Davies and Jena discuss the related distance and its possible overhead.",
+        "revision": "aeca2c45f641699577438751ddab072bb10ff362",
+        "sha256": "9e09e6fdfb41b4d575af6c570d3668f2d0c72e74703712ab4ee055f7335f148f"
+      },
+      "state": "ready",
+      "target_digest": "871cfba54e3500c26750a99bd250791839f7165fe5a8f63e5455e5efd4881059"
     }
   }
 }
